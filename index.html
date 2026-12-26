@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Фоторедактор онлайн: сжать фото, изменить размер, обрезать под соцсети, конвертировать в WEBP, JPG, PNG, водяной знак</title>
+<meta name="description" content="Бесплатный онлайн-фоторедактор: сжатие и изменение размера изображений, обрезка под YouTube, TikTok, Stories, Instagram, конвертер JPG, PNG, WEBP, быстрые фильтры (яркость, контрастность, насыщенность, размытие, Ч/Б), поворот и зеркало, водяной знак. Работает в браузере без загрузки на сервер.">
+<meta name="keywords" content="сжать фото онлайн, изменить размер фото, обрезать фото под соцсети, конвертер jpg png webp, водяной знак на фото, фоторедактор онлайн, ресайз изображений, обрезка под instagram, youtube превью 1280x720, stories 1080x1920, аватарка 500x500, фильтры для фото, повернуть фото, чб фильтр">
+<meta name="author" content="Online Photo Editor">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Фоторедактор онлайн: сжать, изменить размер, конвертировать в WEBP, водяной знак">
+<meta property="og:description" content="Сжатие и ресайз фото, обрезка под соцсети, конвертер JPG/PNG/WEBP, фильтры и водяной знак. Всё в браузере, бесплатно.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Online Photo Editor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Фоторедактор онлайн: сжать, изменить размер, WEBP, водяной знак">
+<meta name="twitter:description" content="Сжатие, ресайз, обрезка под соцсети, конвертер форматов, фильтры и водяной знак. Бесплатно и онлайн.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236c5ce7'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='white'>🖼</text></svg>">
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #141b34;
+    --card-2: #1b2347;
+    --stroke: rgba(255,255,255,0.08);
+    --text: #eef1ff;
+    --muted: #9aa3c7;
+    --accent: #6c5ce7;
+    --accent-2: #00d4ff;
+    --accent-3: #ff4d8d;
+    --green: #24ff8a;
+    --yellow: #ffd23f;
+    --radius: 20px;
+    --shadow: 0 18px 50px rgba(0,0,0,0.45);
+    --shadow-sm: 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    min-height: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(108,92,231,0.25), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(0,212,255,0.18), transparent 60%),
+      radial-gradient(700px 500px at 50% 120%, rgba(255,77,141,0.14), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    padding: 18px 14px 60px;
+  }
+
+  .app { max-width: 1120px; margin: 0 auto; }
+
+  header.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 4px 18px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #fff, #b9b4ff 40%, #00d4ff 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 760px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    padding: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--stroke);
+    border-radius: 999px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background-color: rgba(15, 20, 42, 0.75);
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex: 0 0 auto;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab:hover { color: #fff; background: rgba(255,255,255,0.05); }
+
+  .tab.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 24px rgba(108,92,231,0.45), 0 8px 18px rgba(0,0,0,0.35);
+  }
+
+  .panel { display: none; animation: fadeIn 0.35s ease; }
+  .panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: linear-gradient(160deg, var(--card), var(--card-2));
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .grid { display: grid; gap: 18px; }
+
+  @media (min-width: 860px) {
+    .grid.two { grid-template-columns: 1fr 1fr; }
+    .grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  }
+
+  label.field {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 0 0 6px 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  input[type="text"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="number"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--stroke);
+    background: rgba(255,255,255,0.04);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent-2);
+    box-shadow: 0 0 0 4px rgba(0,212,255,0.12);
+    background: rgba(255,255,255,0.06);
+  }
+
+  textarea { resize: vertical; min-height: 88px; }
+
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .row > * { flex: 1 1 140px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 14px;
+    border: 0;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    font-family: inherit;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 10px 24px rgba(108,92,231,0.35);
+  }
+
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
+
+  .btn.ghost {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--stroke);
+    box-shadow: none;
+    color: var(--text);
+  }
+
+  .btn.green {
+    background: linear-gradient(135deg, #24ff8a, #00c98b);
+    color: #04120a;
+    box-shadow: 0 10px 24px rgba(36,255,138,0.3);
+  }
+
+  .btn.pink {
+    background: linear-gradient(135deg, var(--accent-3), #ff8a4d);
+    box-shadow: 0 10px 24px rgba(255,77,141,0.3);
+  }
+
+  .btn.small { padding: 9px 14px; font-size: 13px; border-radius: 12px; }
+  .btn.tiny { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
+
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  input[type="color"] {
+    width: 56px;
+    height: 44px;
+    border: 1px solid var(--stroke);
+    border-radius: 12px;
+    background: transparent;
+    padding: 2px;
+    cursor: pointer;
+  }
+
+  .dropzone {
+    position: relative;
+    border: 2px dashed rgba(255,255,255,0.15);
+    border-radius: 18px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: rgba(255,255,255,0.03);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent-2);
+    background: rgba(0,212,255,0.06);
+  }
+
+  .dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .dropzone h3 { margin: 0 0 6px; font-size: 18px; }
+  .dropzone p { margin: 0; color: var(--muted); font-size: 13px; }
+
+  .file-meta {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .file-meta b { color: var(--text); }
+
+  .preview-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    border-radius: 18px;
+    border: 1px solid var(--stroke);
+    padding: 16px;
+    min-height: 280px;
+    overflow: hidden;
+  }
+
+  .preview-stage canvas {
+    max-width: 100%;
+    max-height: 60vh;
+    border-radius: 12px;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.45);
+    display: block;
+    height: auto;
+  }
+
+  .sizes { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .size-opt {
+    flex: 1 1 140px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--stroke);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+
+  .size-opt.active {
+    color: #fff;
+    border-color: var(--accent-2);
+    background: rgba(0,212,255,0.1);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+
+  .lock-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .lock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--stroke);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .lock-btn.active {
+    color: #fff;
+    border-color: var(--accent-2);
+    background: rgba(0,212,255,0.12);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .slider-row .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .slider-row .head b {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    touch-action: pan-y;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(0,212,255,0.35), 0 4px 12px rgba(0,0,0,0.4);
+    cursor: pointer;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+    box-shadow: 0 0 0 4px rgba(0,212,255,0.35), 0 4px 12px rgba(0,0,0,0.4);
+    cursor: pointer;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-row .btn { flex: 1 1 110px; }
+
+  .filter-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--stroke);
+    background: rgba(255,255,255,0.04);
+    cursor: pointer;
+    user-select: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .filter-toggle input { width: auto; margin: 0; accent-color: var(--accent-2); transform: scale(1.2); }
+
+  .download-bar {
+    position: sticky;
+    bottom: 10px;
+    margin-top: 18px;
+    padding: 14px;
+    background: rgba(15,20,42,0.92);
+    border: 1px solid var(--stroke);
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 40;
+  }
+
+  .download-bar .btn { width: 100%; padding: 16px 20px; font-size: 16px; }
+
+  .download-meta {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(20,27,52,0.97);
+    border: 1px solid var(--stroke);
+    color: var(--text);
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 100;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+  }
+
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+
+  .empty-msg {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 20px;
+    font-size: 14px;
+  }
+
+  .pos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .pos-opt {
+    padding: 12px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--stroke);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+
+  .pos-opt.active {
+    color: #fff;
+    border-color: var(--accent-2);
+    background: rgba(0,212,255,0.12);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+
+  .pos-opt.wide { grid-column: span 3; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 28px 10px 0;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px 10px 48px; }
+    .card { padding: 16px; border-radius: 16px; }
+    .tab { padding: 10px 14px; font-size: 13px; }
+    .btn { padding: 12px 16px; font-size: 14px; }
+    .preview-stage { min-height: 200px; padding: 10px; }
+    .preview-stage canvas { max-height: 45vh; }
+    .download-bar { bottom: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <h1>🖼 Фоторедактор онлайн</h1>
+    <p>Сжать и изменить размер, обрезать под соцсети, конвертировать в JPG, PNG или WEBP, применить фильтры, повернуть и добавить водяной знак. Всё происходит прямо в браузере — файлы не уходят на сервер.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Разделы фоторедактора">
+    <button class="tab active" data-tab="compress" role="tab" aria-selected="true">🗜 Сжатие</button>
+    <button class="tab" data-tab="resize" role="tab" aria-selected="false">📐 Размер и обрезка</button>
+    <button class="tab" data-tab="convert" role="tab" aria-selected="false">🔄 Конвертер</button>
+    <button class="tab" data-tab="filters" role="tab" aria-selected="false">🎨 Фильтры</button>
+    <button class="tab" data-tab="watermark" role="tab" aria-selected="false">©️ Водяной знак</button>
+  </nav>
+
+  <!-- =================== Загрузка файла =================== -->
+  <div class="card" style="margin-bottom:18px">
+    <label class="field">Изображение</label>
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept="image/*">
+      <h3>📤 Перетащите фото сюда или нажмите</h3>
+      <p>Поддерживаются JPG, PNG, WEBP, GIF (первый кадр), BMP, SVG</p>
+    </div>
+    <div class="file-meta" id="fileMeta" style="display:none"></div>
+  </div>
+
+  <!-- =================== Превью =================== -->
+  <div class="card" style="margin-bottom:18px">
+    <div class="preview-stage" id="previewStage">
+      <div class="empty-msg" id="emptyMsg">Загрузите изображение, чтобы увидеть предпросмотр</div>
+      <canvas id="previewCanvas" style="display:none"></canvas>
+    </div>
+  </div>
+
+  <!-- =================== Tab 1: Сжатие =================== -->
+  <section class="panel active" id="panel-compress" role="tabpanel">
+    <div class="card">
+      <label class="field">Качество сжатия</label>
+      <div class="slider-row">
+        <div class="head"><span>Качество</span><b id="compressQualityVal">85%</b></div>
+        <input type="range" id="compressQuality" min="0.1" max="1" step="0.01" value="0.85">
+      </div>
+      <label class="field">Формат на выходе</label>
+      <div class="sizes" id="compressFormat">
+        <button type="button" class="size-opt active" data-format="image/jpeg">JPG</button>
+        <button type="button" class="size-opt" data-format="image/png">PNG</button>
+        <button type="button" class="size-opt" data-format="image/webp">WEBP</button>
+      </div>
+      <p class="small muted" style="margin-top:10px">JPG и WEBP дают наименьший размер файла. PNG сохраняет прозрачность.</p>
+    </div>
+  </section>
+
+  <!-- =================== Tab 2: Размер и обрезка =================== -->
+  <section class="panel" id="panel-resize" role="tabpanel">
+    <div class="card">
+      <label class="field">Ручной размер (пиксели)</label>
+      <div class="lock-row">
+        <div style="flex:1 1 120px">
+          <input type="number" id="resizeWidth" min="1" max="10000" placeholder="Ширина" value="1280">
+        </div>
+        <button class="lock-btn active" id="lockRatio" type="button" title="Сохранять пропорции">🔒 Пропорции</button>
+        <div style="flex:1 1 120px">
+          <input type="number" id="resizeHeight" min="1" max="10000" placeholder="Высота" value="720">
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <label class="field">Готовые размеры для соцсетей</label>
+      <div class="sizes" id="presetSizes">
+        <button type="button" class="size-opt" data-w="1280" data-h="720">YouTube Превью 1280×720</button>
+        <button type="button" class="size-opt" data-w="1080" data-h="1920">Stories / TikTok / Reels 1080×1920</button>
+        <button type="button" class="size-opt" data-w="1080" data-h="1080">Квадрат для постов 1080×1080</button>
+        <button type="button" class="size-opt" data-w="500" data-h="500">Аватарка 500×500</button>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="btn-row">
+        <button class="btn ghost" id="fitContain" type="button">🖼 Вписать (contain)</button>
+        <button class="btn ghost" id="fitCover" type="button">✂️ Заполнить (cover)</button>
+      </div>
+      <p class="small muted" style="margin-top:10px">«Вписать» — фото целиком, с полями. «Заполнить» — кадрирует по центру под размер.</p>
+    </div>
+  </section>
+
+  <!-- =================== Tab 3: Конвертер =================== -->
+  <section class="panel" id="panel-convert" role="tabpanel">
+    <div class="card">
+      <label class="field">Формат на выходе</label>
+      <div class="sizes" id="convertFormat">
+        <button type="button" class="size-opt active" data-format="image/jpeg">JPG</button>
+        <button type="button" class="size-opt" data-format="image/png">PNG</button>
+        <button type="button" class="size-opt" data-format="image/webp">WEBP</button>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <label class="field">Цвет фона при переводе прозрачного PNG в JPG</label>
+      <div class="color-row">
+        <input type="color" id="bgColor" value="#ffffff" aria-label="Цвет фона">
+        <input type="text" id="bgColorHex" value="#ffffff" style="flex:1 1 100px">
+        <button class="btn ghost small" id="bgWhite" type="button">Белый</button>
+        <button class="btn ghost small" id="bgBlack" type="button">Чёрный</button>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="slider-row">
+        <div class="head"><span>Качество (для JPG/WEBP)</span><b id="convertQualityVal">90%</b></div>
+        <input type="range" id="convertQuality" min="0.1" max="1" step="0.01" value="0.9">
+      </div>
+
+      <p class="small muted">WEBP поддерживается всеми современными браузерами и сайтами, даёт меньший размер файла при том же качестве.</p>
+    </div>
+  </section>
+
+  <!-- =================== Tab 4: Фильтры =================== -->
+  <section class="panel" id="panel-filters" role="tabpanel">
+    <div class="card">
+      <div class="slider-row">
+        <div class="head"><span>Яркость</span><b id="brightnessVal">100%</b></div>
+        <input type="range" id="brightness" min="0" max="200" step="1" value="100">
+      </div>
+      <div class="slider-row">
+        <div class="head"><span>Контрастность</span><b id="contrastVal">100%</b></div>
+        <input type="range" id="contrast" min="0" max="200" step="1" value="100">
+      </div>
+      <div class="slider-row">
+        <div class="head"><span>Насыщенность</span><b id="saturationVal">100%</b></div>
+        <input type="range" id="saturation" min="0" max="200" step="1" value="100">
+      </div>
+      <div class="slider-row">
+        <div class="head"><span>Размытие</span><b id="blurVal">0 px</b></div>
+        <input type="range" id="blur" min="0" max="20" step="0.1" value="0">
+      </div>
+
+      <label class="filter-toggle" style="margin-bottom:14px">
+        <input type="checkbox" id="grayscale">
+        <span>Чёрно-белый фильтр</span>
+      </label>
+
+      <label class="field">Поворот и отражение</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <button class="btn ghost" id="rotateLeft" type="button">↺ 90° влево</button>
+        <button class="btn ghost" id="rotateRight" type="button">↻ 90° вправо</button>
+        <button class="btn ghost" id="flipH" type="button">⇋ По горизонтали</button>
+        <button class="btn ghost" id="flipV" type="button">⇅ По вертикали</button>
+      </div>
+
+      <button class="btn pink" id="resetFilters" type="button">🧹 Сбросить все настройки</button>
+    </div>
+  </section>
+
+  <!-- =================== Tab 5: Водяной знак =================== -->
+  <section class="panel" id="panel-watermark" role="tabpanel">
+    <div class="card">
+      <label class="field">Текст водяного знака</label>
+      <input type="text" id="wmText" placeholder="Например: @my_channel или Название канала" value="@my_channel">
+
+      <div style="height:14px"></div>
+
+      <div class="grid two">
+        <div>
+          <label class="field">Размер текста</label>
+          <div class="slider-row">
+            <div class="head"><span>Размер</span><b id="wmSizeVal">48 px</b></div>
+            <input type="range" id="wmSize" min="12" max="200" step="1" value="48">
+          </div>
+        </div>
+        <div>
+          <label class="field">Прозрачность</label>
+          <div class="slider-row">
+            <div class="head"><span>Прозрачность</span><b id="wmOpacityVal">50%</b></div>
+            <input type="range" id="wmOpacity" min="0.05" max="1" step="0.01" value="0.5">
+          </div>
+        </div>
+      </div>
+
+      <label class="field">Цвет текста</label>
+      <div class="color-row" style="margin-bottom:14px">
+        <input type="color" id="wmColor" value="#ffffff" aria-label="Цвет водяного знака">
+        <input type="text" id="wmColorHex" value="#ffffff" style="flex:1 1 100px">
+      </div>
+
+      <label class="field">Позиция</label>
+      <div class="pos-grid" id="wmPositions">
+        <button type="button" class="pos-opt" data-pos="top-left">Сверху слева</button>
+        <button type="button" class="pos-opt" data-pos="top-center">Сверху центр</button>
+        <button type="button" class="pos-opt" data-pos="top-right">Сверху справа</button>
+        <button type="button" class="pos-opt" data-pos="middle-left">Слева центр</button>
+        <button type="button" class="pos-opt active" data-pos="center">По центру</button>
+        <button type="button" class="pos-opt" data-pos="middle-right">Справа центр</button>
+        <button type="button" class="pos-opt" data-pos="bottom-left">Снизу слева</button>
+        <button type="button" class="pos-opt" data-pos="bottom-center">Снизу центр</button>
+        <button type="button" class="pos-opt" data-pos="bottom-right">Снизу справа</button>
+        <button type="button" class="pos-opt wide" data-pos="tile">Заполнить диагональной сеткой</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== Скачать =================== -->
+  <div class="download-bar">
+    <button class="btn green" id="downloadBtn" type="button">⬇️ Скачать готовое изображение</button>
+    <div class="download-meta" id="downloadMeta">Файл ещё не загружен</div>
+  </div>
+
+  <footer>
+    <p>© Online Photo Editor. Все операции выполняются локально в браузере.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Готово!</div>
+
+<script>
+(() => {
+  const toast = document.getElementById('toast');
+  function showToast(msg) {
+    toast.textContent = msg || 'Готово!';
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  /* ============ TABS ============ */
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const panelIds = ['compress', 'resize', 'convert', 'filters', 'watermark'];
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const name = tab.dataset.tab;
+      tabs.forEach(t => {
+        t.classList.toggle('active', t === tab);
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+      panelIds.forEach(id => {
+        const p = document.getElementById('panel-' + id);
+        if (p) p.classList.toggle('active', id === name);
+      });
+    });
+  });
+
+  /* ============ STATE ============ */
+  const state = {
+    img: null,                 // HTMLImageElement or ImageBitmap
+    fileName: 'image',
+    fileType: 'image/png',
+    fileSize: 0,
+    originalWidth: 0,
+    originalHeight: 0,
+    // filters
+    brightness: 100,
+    contrast: 100,
+    saturation: 100,
+    blur: 0,
+    grayscale: false,
+    rotation: 0,              // 0, 90, 180, 270
+    flipH: false,
+    flipV: false,
+    // resize
+    resizeWidth: 0,
+    resizeHeight: 0,
+    lockRatio: true,
+    fitMode: 'contain',       // contain | cover
+    // formats
+    compressFormat: 'image/jpeg',
+    compressQuality: 0.85,
+    convertFormat: 'image/jpeg',
+    convertQuality: 0.9,
+    bgColor: '#ffffff',
+    // watermark
+    wmText: '@my_channel',
+    wmSize: 48,
+    wmOpacity: 0.5,
+    wmColor: '#ffffff',
+    wmPos: 'center'
+  };
+
+  /* ============ DOM ============ */
+  const fileInput = document.getElementById('fileInput');
+  const dropzone = document.getElementById('dropzone');
+  const fileMeta = document.getElementById('fileMeta');
+  const previewCanvas = document.getElementById('previewCanvas');
+  const previewStage = document.getElementById('previewStage');
+  const emptyMsg = document.getElementById('emptyMsg');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const downloadMeta = document.getElementById('downloadMeta');
+
+  /* ============ FILE LOADING ============ */
+  function loadFile(file) {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('Это не изображение');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        state.img = img;
+        state.fileName = file.name.replace(/\.[^.]+$/, '') || 'image';
+        state.fileType = file.type;
+        state.fileSize = file.size;
+        state.originalWidth = img.naturalWidth;
+        state.originalHeight = img.naturalHeight;
+        state.resizeWidth = img.naturalWidth;
+        state.resizeHeight = img.naturalHeight;
+
+        resizeWidthInput.value = img.naturalWidth;
+        resizeHeightInput.value = img.naturalHeight;
+
+        fileMeta.style.display = 'flex';
+        fileMeta.innerHTML = `
+          <span><b>${file.name}</b></span>
+          <span>Тип: <b>${file.type}</b></span>
+          <span>Размер: <b>${(file.size / 1024).toFixed(1)} КБ</b></span>
+          <span>Разрешение: <b>${img.naturalWidth}×${img.naturalHeight}</b></span>
+        `;
+
+        emptyMsg.style.display = 'none';
+        previewCanvas.style.display = 'block';
+
+        render();
+        showToast('Изображение загружено');
+      };
+      img.onerror = () => showToast('Не удалось загрузить изображение');
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files[0]) loadFile(e.target.files[0]);
+  });
+
+  ['dragenter', 'dragover'].forEach(evt => {
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dropzone.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach(evt => {
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dropzone.classList.remove('dragover');
+    });
+  });
+  dropzone.addEventListener('drop', (e) => {
+    const files = e.dataTransfer.files;
+    if (files && files[0]) loadFile(files[0]);
+  });
+
+  /* ============ RENDER PIPELINE ============ */
+  function getFinalSize() {
+    if (!state.img) return { w: 0, h: 0 };
+    let w = state.resizeWidth || state.originalWidth;
+    let h = state.resizeHeight || state.originalHeight;
+    if (state.rotation === 90 || state.rotation === 270) {
+      [w, h] = [h, w];
+    }
+    return { w: Math.max(1, Math.round(w)), h: Math.max(1, Math.round(h)) };
+  }
+
+  function buildFilterString() {
+    const parts = [];
+    parts.push(`brightness(${state.brightness}%)`);
+    parts.push(`contrast(${state.contrast}%)`);
+    parts.push(`saturate(${state.saturation}%)`);
+    if (state.blur > 0) parts.push(`blur(${state.blur}px)`);
+    if (state.grayscale) parts.push('grayscale(100%)');
+    return parts.join(' ');
+  }
+
+  function drawToCanvas(canvas, maxPreviewSide) {
+    if (!state.img) return;
+    const { w, h } = getFinalSize();
+    const scale = maxPreviewSide && (w > maxPreviewSide || h > maxPreviewSide)
+      ? Math.min(maxPreviewSide / w, maxPreviewSide / h)
+      : 1;
+
+    const cw = Math.max(1, Math.round(w * scale));
+    const ch = Math.max(1, Math.round(h * scale));
+
+    canvas.width = cw;
+    canvas.height = ch;
+
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, cw, ch);
+
+    // Background fill for JPG or when background used
+    const needsBg = state.compressFormat === 'image/jpeg' || state.convertFormat === 'image/jpeg';
+    if (needsBg) {
+      ctx.fillStyle = state.bgColor;
+      ctx.fillRect(0, 0, cw, ch);
+    } else {
+      // For PNG/WEBP leave transparent by default
+      ctx.clearRect(0, 0, cw, ch);
+    }
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    // Apply rotation around center
+    ctx.translate(cw / 2, ch / 2);
+    ctx.rotate((state.rotation * Math.PI) / 180);
+    ctx.scale(state.flipH ? -1 : 1, state.flipV ? -1 : 1);
+
+    // Apply filters
+    ctx.filter = buildFilterString();
+
+    // Fit mode: original image drawn to target box
+    const srcW = state.img.naturalWidth;
+    const srcH = state.img.naturalHeight;
+
+    const boxW = state.rotation === 90 || state.rotation === 270 ? ch : cw;
+    const boxH = state.rotation === 90 || state.rotation === 270 ? cw : ch;
+
+    if (state.fitMode === 'cover') {
+      const scaleX = boxW / srcW;
+      const scaleY = boxH / srcH;
+      const s = Math.max(scaleX, scaleY);
+      const dw = srcW * s;
+      const dh = srcH * s;
+      ctx.drawImage(state.img, -dw / 2, -dh / 2, dw, dh);
+    } else {
+      const scaleX = boxW / srcW;
+      const scaleY = boxH / srcH;
+      const s = Math.min(scaleX, scaleY);
+      const dw = srcW * s;
+      const dh = srcH * s;
+      ctx.drawImage(state.img, -dw / 2, -dh / 2, dw, dh);
+    }
+
+    ctx.restore();
+
+    // Watermark
+    if (state.wmText && state.wmText.trim().length > 0) {
+      drawWatermark(ctx, cw, ch);
+    }
+  }
+
+  function drawWatermark(ctx, cw, ch) {
+    const text = state.wmText;
+    const fontSize = Math.max(10, state.wmSize * (Math.min(cw, ch) / 1000) + state.wmSize * 0.5);
+    const size = Math.max(12, Math.min(state.wmSize * 2, Math.min(cw, ch) * 0.25));
+    const finalSize = Math.max(12, Math.round(state.wmSize * Math.min(cw, ch) / 800 + 10));
+
+    ctx.save();
+    ctx.font = `900 ${finalSize}px -apple-system, Segoe UI, Roboto, sans-serif`;
+    ctx.fillStyle = state.wmColor;
+    ctx.globalAlpha = state.wmOpacity;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    const pad = Math.max(12, Math.round(Math.min(cw, ch) * 0.03));
+
+    if (state.wmPos === 'tile') {
+      const stepX = finalSize * (text.length * 0.6 + 2);
+      const stepY = finalSize * 2.2;
+      ctx.translate(cw / 2, ch / 2);
+      ctx.rotate(-Math.PI / 6);
+      ctx.translate(-cw / 2, -ch / 2);
+      for (let y = -ch; y < ch * 2; y += stepY) {
+        for (let x = -cw; x < cw * 2; x += stepX) {
+          ctx.fillText(text, x, y);
+        }
+      }
+    } else {
+      let x, y;
+      const m = pad;
+      const tw = ctx.measureText(text).width;
+      const th = finalSize;
+      switch (state.wmPos) {
+        case 'top-left': x = m + tw / 2; y = m + th / 2; break;
+        case 'top-center': x = cw / 2; y = m + th / 2; break;
+        case 'top-right': x = cw - m - tw / 2; y = m + th / 2; break;
+        case 'middle-left': x = m + tw / 2; y = ch / 2; break;
+        case 'center': x = cw / 2; y = ch / 2; break;
+        case 'middle-right': x = cw - m - tw / 2; y = ch / 2; break;
+        case 'bottom-left': x = m + tw / 2; y = ch - m - th / 2; break;
+        case 'bottom-center': x = cw / 2; y = ch - m - th / 2; break;
+        case 'bottom-right': x = cw - m - tw / 2; y = ch - m - th / 2; break;
+        default: x = cw / 2; y = ch / 2;
+      }
+      ctx.fillText(text, x, y);
+    }
+    ctx.restore();
+  }
+
+  function render() {
+    if (!state.img) return;
+    const maxSide = Math.max(window.innerWidth, 700);
+    drawToCanvas(previewCanvas, Math.min(maxSide, 900));
+    updateMeta();
+  }
+
+  function updateMeta() {
+    if (!state.img) {
+      downloadMeta.textContent = 'Файл ещё не загружен';
+      downloadBtn.disabled = true;
+      return;
+    }
+    downloadBtn.disabled = false;
+    const { w, h } = getFinalSize();
+    const fmt = state.compressFormat || state.convertFormat || 'image/jpeg';
+    const ext = fmt === 'image/jpeg' ? 'jpg' : fmt === 'image/png' ? 'png' : 'webp';
+    downloadMeta.textContent = `${w}×${h} px · ${ext.toUpperCase()} · ${state.fileName}_edited.${ext}`;
+  }
+
+  /* ============ RESIZE CONTROLS ============ */
+  const resizeWidthInput = document.getElementById('resizeWidth');
+  const resizeHeightInput = document.getElementById('resizeHeight');
+  const lockRatioBtn = document.getElementById('lockRatio');
+
+  lockRatioBtn.addEventListener('click', () => {
+    state.lockRatio = !state.lockRatio;
+    lockRatioBtn.classList.toggle('active', state.lockRatio);
+    lockRatioBtn.textContent = state.lockRatio ? '🔒 Пропорции' : '🔓 Пропорции';
+  });
+
+  resizeWidthInput.addEventListener('input', () => {
+    const v = parseInt(resizeWidthInput.value, 10);
+    if (!Number.isFinite(v) || v < 1) return;
+    state.resizeWidth = v;
+    if (state.lockRatio && state.originalWidth > 0) {
+      const ratio = state.originalHeight / state.originalWidth;
+      state.resizeHeight = Math.max(1, Math.round(v * ratio));
+      resizeHeightInput.value = state.resizeHeight;
+    }
+    render();
+  });
+
+  resizeHeightInput.addEventListener('input', () => {
+    const v = parseInt(resizeHeightInput.value, 10);
+    if (!Number.isFinite(v) || v < 1) return;
+    state.resizeHeight = v;
+    if (state.lockRatio && state.originalHeight > 0) {
+      const ratio = state.originalWidth / state.originalHeight;
+      state.resizeWidth = Math.max(1, Math.round(v * ratio));
+      resizeWidthInput.value = state.resizeWidth;
+    }
+    render();
+  });
+
+  document.getElementById('presetSizes').addEventListener('click', (e) => {
+    const btn = e.target.closest('.size-opt');
+    if (!btn) return;
+    const w = parseInt(btn.dataset.w, 10);
+    const h = parseInt(btn.dataset.h, 10);
+    state.resizeWidth = w;
+    state.resizeHeight = h;
+    state.fitMode = 'cover';
+    resizeWidthInput.value = w;
+    resizeHeightInput.value = h;
+    document.querySelectorAll('#presetSizes .size-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  });
+
+  document.getElementById('fitContain').addEventListener('click', () => {
+    state.fitMode = 'contain';
+    render();
+  });
+
+  document.getElementById('fitCover').addEventListener('click', () => {
+    state.fitMode = 'cover';
+    render();
+  });
+
+  /* ============ COMPRESS TAB ============ */
+  const compressQuality = document.getElementById('compressQuality');
+  const compressQualityVal = document.getElementById('compressQualityVal');
+  compressQuality.addEventListener('input', () => {
+    state.compressQuality = parseFloat(compressQuality.value);
+    compressQualityVal.textContent = Math.round(state.compressQuality * 100) + '%';
+  });
+  document.getElementById('compressFormat').addEventListener('click', (e) => {
+    const btn = e.target.closest('.size-opt');
+    if (!btn) return;
+    document.querySelectorAll('#compressFormat .size-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.compressFormat = btn.dataset.format;
+    render();
+  });
+
+  /* ============ CONVERT TAB ============ */
+  const convertQuality = document.getElementById('convertQuality');
+  const convertQualityVal = document.getElementById('convertQualityVal');
+  convertQuality.addEventListener('input', () => {
+    state.convertQuality = parseFloat(convertQuality.value);
+    convertQualityVal.textContent = Math.round(state.convertQuality * 100) + '%';
+  });
+  document.getElementById('convertFormat').addEventListener('click', (e) => {
+    const btn = e.target.closest('.size-opt');
+    if (!btn) return;
+    document.querySelectorAll('#convertFormat .size-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.convertFormat = btn.dataset.format;
+    render();
+  });
+
+  const bgColor = document.getElementById('bgColor');
+  const bgColorHex = document.getElementById('bgColorHex');
+  bgColor.addEventListener('input', () => {
+    state.bgColor = bgColor.value;
+    bgColorHex.value = bgColor.value;
+    render();
+  });
+  bgColorHex.addEventListener('input', () => {
+    const v = bgColorHex.value.trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+      state.bgColor = v;
+      bgColor.value = v;
+      render();
+    }
+  });
+  document.getElementById('bgWhite').addEventListener('click', () => {
+    state.bgColor = '#ffffff';
+    bgColor.value = '#ffffff';
+    bgColorHex.value = '#ffffff';
+    render();
+  });
+  document.getElementById('bgBlack').addEventListener('click', () => {
+    state.bgColor = '#000000';
+    bgColor.value = '#000000';
+    bgColorHex.value = '#000000';
+    render();
+  });
+
+  /* ============ FILTERS TAB ============ */
+  const filterInputs = {
+    brightness: document.getElementById('brightness'),
+    contrast: document.getElementById('contrast'),
+    saturation: document.getElementById('saturation'),
+    blur: document.getElementById('blur'),
+    grayscale: document.getElementById('grayscale')
+  };
+  const filterLabels = {
+    brightness: document.getElementById('brightnessVal'),
+    contrast: document.getElementById('contrastVal'),
+    saturation: document.getElementById('saturationVal'),
+    blur: document.getElementById('blurVal')
+  };
+
+  filterInputs.brightness.addEventListener('input', () => {
+    state.brightness = parseInt(filterInputs.brightness.value, 10);
+    filterLabels.brightness.textContent = state.brightness + '%';
+    render();
+  });
+  filterInputs.contrast.addEventListener('input', () => {
+    state.contrast = parseInt(filterInputs.contrast.value, 10);
+    filterLabels.contrast.textContent = state.contrast + '%';
+    render();
+  });
+  filterInputs.saturation.addEventListener('input', () => {
+    state.saturation = parseInt(filterInputs.saturation.value, 10);
+    filterLabels.saturation.textContent = state.saturation + '%';
+    render();
+  });
+  filterInputs.blur.addEventListener('input', () => {
+    state.blur = parseFloat(filterInputs.blur.value);
+    filterLabels.blur.textContent = state.blur.toFixed(1) + ' px';
+    render();
+  });
+  filterInputs.grayscale.addEventListener('change', () => {
+    state.grayscale = filterInputs.grayscale.checked;
+    render();
+  });
+
+  document.getElementById('rotateLeft').addEventListener('click', () => {
+    state.rotation = (state.rotation + 270) % 360;
+    render();
+  });
+  document.getElementById('rotateRight').addEventListener('click', () => {
+    state.rotation = (state.rotation + 90) % 360;
+    render();
+  });
+  document.getElementById('flipH').addEventListener('click', () => {
+    state.flipH = !state.flipH;
+    render();
+  });
+  document.getElementById('flipV').addEventListener('click', () => {
+    state.flipV = !state.flipV;
+    render();
+  });
+
+  document.getElementById('resetFilters').addEventListener('click', () => {
+    state.brightness = 100;
+    state.contrast = 100;
+    state.saturation = 100;
+    state.blur = 0;
+    state.grayscale = false;
+    state.rotation = 0;
+    state.flipH = false;
+    state.flipV = false;
+
+    filterInputs.brightness.value = 100;
+    filterInputs.contrast.value = 100;
+    filterInputs.saturation.value = 100;
+    filterInputs.blur.value = 0;
+    filterInputs.grayscale.checked = false;
+
+    filterLabels.brightness.textContent = '100%';
+    filterLabels.contrast.textContent = '100%';
+    filterLabels.saturation.textContent = '100%';
+    filterLabels.blur.textContent = '0 px';
+
+    render();
+    showToast('Настройки сброшены');
+  });
+
+  /* ============ WATERMARK TAB ============ */
+  const wmText = document.getElementById('wmText');
+  const wmSize = document.getElementById('wmSize');
+  const wmSizeVal = document.getElementById('wmSizeVal');
+  const wmOpacity = document.getElementById('wmOpacity');
+  const wmOpacityVal = document.getElementById('wmOpacityVal');
+  const wmColor = document.getElementById('wmColor');
+  const wmColorHex = document.getElementById('wmColorHex');
+
+  wmText.addEventListener('input', () => {
+    state.wmText = wmText.value;
+    render();
+  });
+  wmSize.addEventListener('input', () => {
+    state.wmSize = parseInt(wmSize.value, 10);
+    wmSizeVal.textContent = state.wmSize + ' px';
+    render();
+  });
+  wmOpacity.addEventListener('input', () => {
+    state.wmOpacity = parseFloat(wmOpacity.value);
+    wmOpacityVal.textContent = Math.round(state.wmOpacity * 100) + '%';
+    render();
+  });
+  wmColor.addEventListener('input', () => {
+    state.wmColor = wmColor.value;
+    wmColorHex.value = wmColor.value;
+    render();
+  });
+  wmColorHex.addEventListener('input', () => {
+    const v = wmColorHex.value.trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+      state.wmColor = v;
+      wmColor.value = v;
+      render();
+    }
+  });
+
+  document.getElementById('wmPositions').addEventListener('click', (e) => {
+    const btn = e.target.closest('.pos-opt');
+    if (!btn) return;
+    document.querySelectorAll('#wmPositions .pos-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.wmPos = btn.dataset.pos;
+    render();
+  });
+
+  /* ============ DOWNLOAD ============ */
+  function pickFormat() {
+    // Active tab decides
+    const active = document.querySelector('.tab.active').dataset.tab;
+    if (active === 'compress') return { type: state.compressFormat, quality: state.compressQuality };
+    if (active === 'convert') return { type: state.convertFormat, quality: state.convertQuality };
+    if (active === 'resize') return { type: state.compressFormat, quality: state.compressQuality };
+    return { type: state.compressFormat, quality: state.compressQuality };
+  }
+
+  downloadBtn.addEventListener('click', () => {
+    if (!state.img) { showToast('Сначала загрузите изображение'); return; }
+
+    const { type, quality } = pickFormat();
+    const ext = type === 'image/jpeg' ? 'jpg' : type === 'image/png' ? 'png' : 'webp';
+
+    // Full-resolution output
+    const out = document.createElement('canvas');
+    const { w, h } = getFinalSize();
+    out.width = w;
+    out.height = h;
+
+    const ctx = out.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+
+    // Background for JPG
+    if (type === 'image/jpeg') {
+      ctx.fillStyle = state.bgColor;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate((state.rotation * Math.PI) / 180);
+    ctx.scale(state.flipH ? -1 : 1, state.flipV ? -1 : 1);
+    ctx.filter = buildFilterString();
+
+    const srcW = state.img.naturalWidth;
+    const srcH = state.img.naturalHeight;
+    const boxW = state.rotation === 90 || state.rotation === 270 ? h : w;
+    const boxH = state.rotation === 90 || state.rotation === 270 ? w : h;
+
+    if (state.fitMode === 'cover') {
+      const scaleX = boxW / srcW;
+      const scaleY = boxH / srcH;
+      const s = Math.max(scaleX, scaleY);
+      const dw = srcW * s;
+      const dh = srcH * s;
+      ctx.drawImage(state.img, -dw / 2, -dh / 2, dw, dh);
+    } else {
+      const scaleX = boxW / srcW;
+      const scaleY = boxH / srcH;
+      const s = Math.min(scaleX, scaleY);
+      const dw = srcW * s;
+      const dh = srcH * s;
+      ctx.drawImage(state.img, -dw / 2, -dh / 2, dw, dh);
+    }
+    ctx.restore();
+
+    if (state.wmText && state.wmText.trim().length > 0) {
+      drawWatermark(ctx, w, h);
+    }
+
+    out.toBlob((blob) => {
+      if (!blob) { showToast('Не удалось создать файл'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.fileName}_edited.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast('Файл скачан: ' + a.download);
+    }, type, quality);
+  });
+
+  /* ============ INITIAL ============ */
+  downloadBtn.disabled = true;
+  updateMeta();
+
+  // resize debounce for window resize (preview scaling)
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (state.img) render();
+    }, 150);
+  });
+})();
+</script>
+</body>
+</html>
